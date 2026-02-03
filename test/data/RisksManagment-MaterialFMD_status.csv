@@ -1,0 +1,5 @@
+Evaluation_ID;Material;Plant;BPA_WF;Material_Stage;Approval_Level;Approver_Role;Approval_Status
+BTP-EV-100;189403103-11;BEE5;BTP-WF-001;P3D1;L1;Sourcing Functional;Approved
+BTP-EV-100;189403103-11;BEE5;BTP-WF-001;P3D1;L1;Quality;Approved
+BTP-EV-100;189403103-11;BEE5;BTP-WF-001;P3D1;L1;Franchise Regulatory;Approved
+BTP-EV-100;189403103-11;BEE5;BTP-WF-001;P3D1;L1;Warehouse;Approved

@@ -1,0 +1,51 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title> Project Preview </title>
+    <script src="https://ui5.sap.com/1.136.9/resources/sap-ui-core.js" 
+            id="sap-ui-bootstrap"
+            data-sap-ui-theme="sap_horizon"
+            data-sap-ui-bindingSyntax="complex" 
+            data-sap-ui-xx-bindingSyntax="complex"
+            data-sap-ui-resourceroots='{"assets": "assets"}' 
+            data-sap-ui-libs="sap.m,sap.uxap,sap.ui.layout,sap.f">
+    </script>
+    <link rel="stylesheet" href="assets/preview.css">
+</head>
+
+<body id="body" class="sapUiBody">
+    <script>
+        "use strict";
+        sap.ui.localResources("assets");
+        (function (jQuery, App, Page) {
+            sap.ui.getCore().attachInit(function () {
+                sap.ui.define([
+                    "sap/ui/core/mvc/Controller",
+                    "sap/ui/model/json/JSONModel"
+                ], function (Controller, JSONModel) {
+                    return Controller.extend("PreviewController", {
+                        onInit: function () {
+
+                            const data = {"Services":[{"ServiceName":"RisksManagmentService","DetailsURL":"./service/RisksManagmentService/","Metadata":"./service/RisksManagmentService/$metadata","Entities":[{"Name":"Risks","URL":"./service/RisksManagmentService/Risks","FioriURL":"$fiori-preview/RisksManagmentService/Risks#preview-app"},{"Name":"Mitigations","URL":"./service/RisksManagmentService/Mitigations","FioriURL":"$fiori-preview/RisksManagmentService/Mitigations#preview-app"},{"Name":"MaterialFMD_status","URL":"./service/RisksManagmentService/MaterialFMD_status","FioriURL":"$fiori-preview/RisksManagmentService/MaterialFMD_status#preview-app"},{"Name":"User_Role_Mapping","URL":"./service/RisksManagmentService/User_Role_Mapping","FioriURL":"$fiori-preview/RisksManagmentService/User_Role_Mapping#preview-app"},{"Name":"A_BusinessPartner","URL":"./service/RisksManagmentService/A_BusinessPartner","FioriURL":"$fiori-preview/RisksManagmentService/A_BusinessPartner#preview-app"},{"Name":"MaterialApprovalSummary","URL":"./service/RisksManagmentService/MaterialApprovalSummary","FioriURL":"$fiori-preview/RisksManagmentService/MaterialApprovalSummary#preview-app"}],"EntitiesCount":6}]}
+                            this.getView().setModel(new JSONModel(data));
+                        }
+                    });
+                });
+                var oApp = new App()
+                var previewView = sap.ui.view({
+                    viewName: "assets.Preview",
+                    type: sap.ui.core.mvc.ViewType.XML
+                });
+                oApp.addPage(new Page({
+                    content: [previewView],
+                    showHeader: false
+                })).placeAt("content");
+            });
+
+        }(jQuery, sap.m.App, sap.m.Page));
+    </script>
+    <div id="content"></div>
+</body>
+
+</html>
